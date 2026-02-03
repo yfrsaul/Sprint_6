@@ -57,6 +57,12 @@ public class OrderPage {
 
     private final By datePickerMonth = By.cssSelector(".react-datepicker__current-month");
 
+    private final By orderButtonHeader =
+            By.xpath("//div[contains(@class,'Header_Nav')]//button[text()='Заказать']");
+
+    private final By orderButtonOnPage =
+            By.xpath("//div[contains(@class,'Home_FinishButton')]//button[text()='Заказать']");
+
 
     private By metroOptionByText(String metroName) {
         return By.xpath("//div[contains(@class,'select-search__select')]//div[text()='" + metroName + "']");
@@ -65,7 +71,6 @@ public class OrderPage {
     private By rentOptionByText(String optionText) {
         return By.xpath("//div[contains(@class,'Dropdown-option') and text()='" + optionText + "']");
     }
-
 
     public void fillFirstStep(String firstName, String lastName, String address, String metro, String phone) {
         driver.findElement(firstNameField).sendKeys(firstName);
@@ -136,5 +141,13 @@ public class OrderPage {
 
     public String getMessageAboutSuccessfulOrder() {
         return driver.findElement(messageAboutSuccessfulOrder).getText();
+    }
+
+    public void clickOrderFromHeader() {
+        driver.findElement(orderButtonHeader).click();
+    }
+
+    public void clickOrderFromPageBottom() {
+        driver.findElement(orderButtonOnPage).click();
     }
 }

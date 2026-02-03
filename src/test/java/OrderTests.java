@@ -18,11 +18,6 @@ public class OrderTests {
 
     private static final String URL = "https://qa-scooter.praktikum-services.ru/";
 
-    private final By orderButtonHeader =
-            By.xpath("//div[contains(@class,'Header_Nav')]//button[text()='Заказать']");
-
-    private final By orderButtonOnPage =
-            By.xpath("//div[contains(@class,'Home_FinishButton')]//button[text()='Заказать']");
 
     @BeforeEach
     public void setUp() {
@@ -54,7 +49,7 @@ public class OrderTests {
     public void orderScooterFromHeaderTest(String firstName, String lastName, String address, String metro, String phone,
                                            String date, String rentPeriod, String color, String comment) {
 
-        driver.findElement(orderButtonHeader).click();
+        orderPage.clickOrderFromHeader();
 
         orderPage.fillFirstStep(firstName, lastName, address, metro, phone);
         orderPage.clickNext();
@@ -77,7 +72,7 @@ public class OrderTests {
     public void orderScooterFromPageTest(String firstName, String lastName, String address, String metro, String phone,
                                          String date, String rentPeriod, String color, String comment) {
 
-        driver.findElement(orderButtonOnPage).click();
+        orderPage.clickOrderFromPageBottom();
 
         orderPage.fillFirstStep(firstName, lastName, address, metro, phone);
         orderPage.clickNext();
